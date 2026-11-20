@@ -1,0 +1,11 @@
+---
+# The device password is never committed. It comes from the
+# CISCO_PASSWORD environment variable locally, and from the
+# project's CI/CD variable in the pipeline.
+ansible_password: "{{ lookup('ansible.builtin.env', 'CISCO_PASSWORD') }}"
+ansible_become_password: "{{ lookup('ansible.builtin.env', 'CISCO_PASSWORD') }}"
+
+# The change this repo currently rolls out. Empty = nothing
+# to apply yet (the state right after adoption).
+banner_motd: "Authorized access only - all sessions are logged."
+snmp_location: "Portland - Building A"

@@ -1,0 +1,28 @@
+image: ansible-ci:c1
+
+stages:
+  - validate
+  - deploy
+
+# Merge requests and branch pushes only check the change:
+# a syntax check, then a dry run (--check) against the real
+# devices. Nothing is applied here.
+validate:
+  stage: validate
+  script:
+    - ansible-playbook -i inventory.ini deploy_change.yml --syntax-check
+    - ansible-playbook -i inventory.ini deploy_change.yml --check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# A merge into main is what rolls the change out. The very
+# first push (the adoption baseline) has an all-zero
+# CI_COMMIT_BEFORE_SHA and is deliberately validate-only.
+deploy:
+  stage: deploy
+  script:
+    - ansible-playbook -i inventory.ini deploy_change.yml
+    - ansible-playbook -i inventory.ini verify.yml
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_BEFORE_SHA != "0000000000000000000000000000000000000000"

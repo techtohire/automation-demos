@@ -1,0 +1,39 @@
+---
+# Rollout step: apply the change described by group_vars to
+# every device, and save the running config whenever a
+# device actually changed.
+- name: Apply the change to the IOS and IOS XE devices
+  hosts: ios
+  gather_facts: false
+  tasks:
+    - name: Set the login banner
+      cisco.ios.ios_config:
+        lines:
+          - "banner motd ^{{ banner_motd }}^"
+        save_when: modified
+      when: banner_motd | length > 0
+
+    - name: Set the SNMP location
+      cisco.ios.ios_config:
+        lines:
+          - "snmp-server location {{ snmp_location }}"
+        save_when: modified
+      when: snmp_location | length > 0
+
+- name: Apply the change to the NX-OS devices
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Set the login banner
+      cisco.nxos.nxos_config:
+        lines:
+          - "banner motd ^{{ banner_motd }}^"
+        save_when: modified
+      when: banner_motd | length > 0
+
+    - name: Set the SNMP location
+      cisco.nxos.nxos_config:
+        lines:
+          - 'snmp-server location "{{ snmp_location }}"'
+        save_when: modified
+      when: snmp_location | length > 0

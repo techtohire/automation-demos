@@ -1,0 +1,42 @@
+---
+# Proof step: ask every device, on the device itself,
+# whether the change from group_vars is really there.
+- name: Verify the change on the IOS and IOS XE devices
+  hosts: ios
+  gather_facts: false
+  tasks:
+    - name: Read the banner and the SNMP location back
+      cisco.ios.ios_command:
+        commands:
+          - show banner motd
+          - show running-config | include snmp-server location
+      register: out
+      when: banner_motd | length > 0
+
+    - name: Assert both are present
+      ansible.builtin.assert:
+        that:
+          - banner_motd in out.stdout[0]
+          - snmp_location in out.stdout[1]
+        fail_msg: "Change not found on {{ inventory_hostname }}"
+      when: banner_motd | length > 0
+
+- name: Verify the change on the NX-OS devices
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Read the banner and the SNMP location back
+      cisco.nxos.nxos_command:
+        commands:
+          - show banner motd
+          - show running-config | include snmp-server
+      register: out
+      when: banner_motd | length > 0
+
+    - name: Assert both are present
+      ansible.builtin.assert:
+        that:
+          - banner_motd in out.stdout[0]
+          - snmp_location in out.stdout[1]
+        fail_msg: "Change not found on {{ inventory_hostname }}"
+      when: banner_motd | length > 0

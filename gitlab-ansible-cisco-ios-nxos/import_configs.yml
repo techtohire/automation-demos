@@ -1,0 +1,37 @@
+---
+# Adoption step: pull the running configuration off every
+# device exactly as a human configured it, and save it under
+# configs/<host>.cfg so Git becomes the source of truth.
+- name: Import the IOS and IOS XE running configs
+  hosts: ios
+  gather_facts: false
+  tasks:
+    - name: Read the running configuration
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: cfg
+
+    - name: Save it as the adopted baseline
+      ansible.builtin.copy:
+        content: "{{ cfg.stdout[0] }}\n"
+        dest: "configs/{{ inventory_hostname }}.cfg"
+        mode: "0644"
+      delegate_to: localhost
+
+- name: Import the NX-OS running configs
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Read the running configuration
+      cisco.nxos.nxos_command:
+        commands:
+          - show running-config
+      register: cfg
+
+    - name: Save it as the adopted baseline
+      ansible.builtin.copy:
+        content: "{{ cfg.stdout[0] }}\n"
+        dest: "configs/{{ inventory_hostname }}.cfg"
+        mode: "0644"
+      delegate_to: localhost
