@@ -1,0 +1,26 @@
+{
+  "organization": "tth-sdwan",
+  "common_name": "oregon-edge",
+  "endpoints": [
+    {
+      "serial_number": "0",
+      "address_family": "ip4",
+      "address": "198.51.100.13",
+      "port": 13000,
+      "updown": null,
+      "fwmark": null
+    },
+    {
+      "serial_number": "1",
+      "address_family": "ip4",
+      "address": "203.0.113.13",
+      "port": 13000,
+      "updown": null,
+      "fwmark": null
+    }
+  ],
+  "experimental": {
+    "iptfs": false,
+    "trap": false
+  }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=ranet SD-WAN mesh reconciler
+After=strongswan.service systemd-networkd.service ranet-ifaces.service
+Wants=strongswan.service ranet-ifaces.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/ranet -c /etc/ranet/config.json -r /etc/ranet/registry.json -k /etc/ranet/key.pem up
+ExecStop=/usr/local/bin/ranet -c /etc/ranet/config.json -r /etc/ranet/registry.json -k /etc/ranet/key.pem down
+
+[Install]
+WantedBy=multi-user.target

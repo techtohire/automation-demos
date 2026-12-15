@@ -1,0 +1,12 @@
+[Unit]
+Description=Per-peer latency shaping (simulated geography)
+After=systemd-networkd.service
+Wants=systemd-networkd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/tc-shape.sh
+
+[Install]
+WantedBy=multi-user.target

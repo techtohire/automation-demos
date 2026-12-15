@@ -1,0 +1,12 @@
+[Unit]
+Description=Create ranet XFRM interfaces
+After=systemd-networkd.service
+Before=ranet.service strongswan.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/ranet-ifaces.sh
+
+[Install]
+WantedBy=multi-user.target

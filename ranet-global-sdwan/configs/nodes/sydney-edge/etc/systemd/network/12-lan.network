@@ -1,0 +1,7 @@
+[Match]
+MACAddress=0c:fe:c4:7f:00:02
+[Network]
+Address=10.14.0.1/24
+IPv6AcceptRA=false
+[Link]
+RequiredForOnline=no

@@ -20,3 +20,20 @@ on the devices.
 The Cisco device images come from a Cisco Modeling Labs (CML)
 subscription and are not included — you need your own CML
 subscription to run the same devices.
+
+## Global SD-WAN with open-source ranet
+
+A controller-less SD-WAN in GNS3: ranet turns one signed
+`registry.json` into a full IKEv2/IPsec mesh in strongSwan, babeld
+routes over the tunnels with Babel's RTT extension (metric =
+measured latency), and ranet-lite joins as a stub leaf. Six sites,
+two data centres sharing one anycast service prefix, two transports,
+and three measured failovers (DC failure, transport loss, latency
+shift) — plus a troubleshooting section covering every real defect
+the build hit.
+
+- **Files:** [ranet-global-sdwan](ranet-global-sdwan/)
+- **Start with:** [the walkthrough](ranet-global-sdwan/WALKTHROUGH.md)
+
+The org keypair in the demo folder is synthetic, generated for
+publication; the real lab key was never published.
