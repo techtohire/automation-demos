@@ -174,7 +174,7 @@ console after first boot — nothing site-specific is baked into the image.
 - GNS3 project `ranet-global-sdwan` on the gns3-team server.
 - Demo files published to `techtohire/automation-demos` (configs + registry with **synthetic**
   keys only; private keys referenced by path, never published).
-- Narrated film package (MP4 + SRT + description + thumbnail) on mydell1 Downloads..
+- Narrated film package (MP4 + SRT + description + thumbnail) on mydell1 Downloads.
 
 ## 10. Safety / house rules observed
 
