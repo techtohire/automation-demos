@@ -172,10 +172,9 @@ console after first boot — nothing site-specific is baked into the image.
 - This design + `WALKTHROUGH.md` (concepts → build → verification → failover → troubleshooting,
   every config file shown and explained, real captured outputs).
 - GNS3 project `ranet-global-sdwan` on the gns3-team server.
-- Demo files published to `ccaiccie/automation-demos` (configs + registry with **synthetic**
+- Demo files published to `techtohire/automation-demos` (configs + registry with **synthetic**
   keys only; private keys referenced by path, never published).
-- Narrated film package (MP4 + SRT + description + thumbnail) on mydell1 Downloads.
-  **Not uploaded** — the user uploads his films himself.
+- Narrated film package (MP4 + SRT + description + thumbnail) on mydell1 Downloads..
 
 ## 10. Safety / house rules observed
 
